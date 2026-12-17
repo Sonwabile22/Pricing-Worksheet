@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing Worksheet: Cost, Market and Value</title>
+<meta name="claude:search" content="An interactive pricing worksheet for business owners and developers. Enter your region, niche, costs and prices to check margin, break-even, market fit and value fit, then download a PDF or send the results by WhatsApp. Similar to a pricing calculator or margin and markup calculator.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2321;--mute:#66706b;--line:#dcdad2;--acc:#0f6b4f;--acc-ink:#fff;--ok:#117a45;--okb:#e1f3e8;--warn:#9a6200;--warnb:#fdf0d5;--bad:#b3261e;--badb:#fbe4e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#151a18;--card:#1e2522;--ink:#eceee9;--mute:#9aa59f;--line:#34403a;--acc:#3ec08f;--acc-ink:#07261b;--ok:#6fd49a;--okb:#173a28;--warn:#f0b955;--warnb:#3b2d10;--bad:#ff8f86;--badb:#3d1b18}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#151a18;--card:#1e2522;--ink:#eceee9;--mute:#9aa59f;--line:#34403a;--acc:#3ec08f;--acc-ink:#07261b;--ok:#6fd49a;--okb:#173a28;--warn:#f0b955;--warnb:#3b2d10;--bad:#ff8f86;--badb:#3d1b18}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;line-height:1.2;margin:6px 0 6px}
+h2{font-size:1.1rem;margin:0 0 12px}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-size:.8rem;color:var(--mute);margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.tip{background:var(--warnb);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.9rem;margin-bottom:16px}
+.svc{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.svchead{display:flex;gap:8px;align-items:end;margin-bottom:10px}
+.svchead>div{flex:1}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px}
+button.pri,a.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+a.btn{display:inline-block;text-decoration:none;border-radius:10px;padding:10px 16px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.res{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:600}
+.ok{background:var(--okb);color:var(--ok)}.warn{background:var(--warnb);color:var(--warn)}.bad{background:var(--badb);color:var(--bad)}.na{background:var(--line);color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--bg);border-radius:10px;padding:10px}.kpi b{display:block;font-size:1.25rem}.kpi span{font-size:.78rem;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.explain{font-size:.9rem;color:var(--mute)}
+.verdict{padding:12px;border-radius:10px;margin-top:10px;font-weight:600}
+small{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Your pricing worksheet</h1>
+<p class="lead">Check every price through three lenses: <b>cost</b> sets the floor, <b>market</b> shows what customers compare you to, and <b>value</b> shows how far above the floor you can go.</p>
+
+<div class="card">
+<h2>1. Your business and market</h2>
+<div class="grid">
+<div><label>Business name</label><input id="biz" placeholder="e.g. Lumen Studio"></div>
+<div><label>Owner / developer name</label><input id="owner" placeholder="Your name"></div>
+<div><label>Country</label><select id="country"></select></div>
+<div><label>City or area you serve</label><input id="area" placeholder="e.g. Durban North"></div>
+<div><label>Your niche</label><select id="niche"></select></div>
+<div id="nicheOtherBox" hidden><label>Describe your niche</label><input id="nicheOther" placeholder="e.g. wedding videography"></div>
+<div><label>Currency symbol</label><input id="cur" maxlength="4" value="R"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>2. Your numbers</h2>
+<div class="grid">
+<div><label>Target profit margin (%)</label><input id="margin" type="number" min="1" max="95" value="50"></div>
+<div><label>Fixed monthly costs</label><input id="fixed" type="number" min="0" value="30000"></div>
+<div><label>Your time: cost per hour</label><input id="rate" type="number" min="0" value="250"></div>
+<div><label>Services you can deliver per month</label><input id="cap" type="number" min="1" value="80"></div>
+</div>
+<p class="explain">Keep your own pay out of fixed costs, because your time is priced per service below. Adding 50% to cost is a 33% margin, not 50%. Price = cost ÷ (1 − margin).</p>
+</div>
+
+<div class="card">
+<h2>3. Your services and prices</h2>
+<div class="tip"><b>Market check:</b> enter the lowest and highest prices that real competitors charge for the same result in your area and niche. Look at 3 to 5 businesses, and ask what is included before you compare.</div>
+<div id="svcs"></div>
+<button id="add" type="button">+ Add a service</button>
+</div>
+
+<div class="card" id="sumcard">
+<h2>4. Your results</h2>
+<div id="summary"></div>
+<div class="cta">
+<button class="pri" id="pdf" type="button">Download PDF</button>
+<a class="btn pri" id="wa1" target="_blank" rel="noopener">Send results on WhatsApp</a>
+<a class="btn" id="wa2" target="_blank" rel="noopener">Get help with my pricing</a>
+</div>
+<p id="pdfnote" class="explain" hidden></p>
+</div>
+</div>
+
+<script>
+// WhatsApp number: country code + number, digits only
+var WHATSAPP_NUMBER="27788747253";
+var COUNTRIES={"South Africa":"R","Namibia":"N$","Botswana":"P","Zimbabwe":"$","Kenya":"KSh","Nigeria":"NGN","Ghana":"GHS","United Kingdom":"£","United States":"$","Australia":"A$","Other":""};
+var NICHES=["Web design and development","Software and app development","Video production","Photography","Marketing and social media","Consulting and coaching","Beauty and wellness","Home services and trades","Accounting and admin","Fitness and training","Other"];
+var $=function(id){return document.getElementById(id)};
+var S={biz:"",owner:"",country:"South Africa",area:"",niche:NICHES[0],nicheOther:"",cur:"R",margin:50,fixed:30000,rate:250,cap:80,services:[{n:"",c:300,h:1,p:450,lo:0,hi:0,v:0}]};
+try{var sv=localStorage.getItem("pw1");if(sv){var o=JSON.parse(sv);if(o&&o.services&&o.services.length)S=o}}catch(e){}
+function num(x){x=parseFloat(x);return isFinite(x)?x:0}
+function money(x){var r=Math.round(x);return S.cur+" "+r.toLocaleString("en-ZA").replace(/\u00a0/g," ")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function nicheName(){return S.niche==="Other"?(S.nicheOther||"your niche"):S.niche}
+function place(){return (S.area?S.area+", ":"")+S.country}
+function save(){try{localStorage.setItem("pw1",JSON.stringify(S))}catch(e){}}
+
+// setup
+Object.keys(COUNTRIES).forEach(function(c){var o=document.createElement("option");o.textContent=c;$("country").appendChild(o)});
+NICHES.forEach(function(c){var o=document.createElement("option");o.textContent=c;$("niche").appendChild(o)});
+var map={biz:"biz",owner:"owner",country:"country",area:"area",niche:"niche",nicheOther:"nicheOther",cur:"cur",margin:"margin",fixed:"fixed",rate:"rate",cap:"cap"};
+Object.keys(map).forEach(function(k){$(k).value=S[k];$(k).addEventListener("input",function(){
+ var v=$(k).value;S[k]=["margin","fixed","rate","cap"].indexOf(k)>-1?num(v):v;
+ if(k==="country"&&COUNTRIES[v]){S.cur=COUNTRIES[v];$("cur").value=S.cur}
+ if(k==="niche")$("nicheOtherBox").hidden=v!=="Other";
+ update()})});
+$("nicheOtherBox").hidden=S.niche!=="Other";
+
+function calc(s){
+ var m=Math.min(Math.max(S.margin,1),95)/100;
+ var cost=num(s.c)+num(s.h)*S.rate, p=num(s.p), lo=num(s.lo), hi=num(s.hi), v=num(s.v);
+ var floor=cost/(1-m);
+ var cm=p>0?(p-cost)/p*100:0, mk=cost>0?(p-cost)/cost*100:0;
+ var cap=Infinity; if(hi>0)cap=Math.min(cap,hi); if(v>0)cap=Math.min(cap,v*0.3);
+ var costS,costT,mS,mT,vS,vT;
+ if(p<=0){costS="na";costT="Enter a price"}
+ else if(p>=floor){costS="ok";costT="Meets your "+Math.round(m*100)+"% margin ("+cm.toFixed(0)+"%)"}
+ else if(p>cost){costS="warn";costT="Margin only "+cm.toFixed(0)+"%, below target"}
+ else{costS="bad";costT="Loses money after your time"}
+ if(p<=0||(!lo&&!hi)){mS="na";mT="Add competitor prices"}
+ else if(hi&&p>hi){mS="warn";mT="Above market, so prove the extra value"}
+ else if(lo&&p<lo){mS="warn";mT="Below market, so there is room to raise"}
+ else{mS="ok";mT="Inside the market range"}
+ if(p<=0||!v){vS="na";vT="Add what the result is worth"}
+ else{var pc=p/v*100;if(pc<=10){vS="ok";vT="Only "+pc.toFixed(0)+"% of the value, with lots of headroom"}else if(pc<=30){vS="ok";vT=pc.toFixed(0)+"% of the value, an easy yes"}else{vS="warn";vT=pc.toFixed(0)+"% of the value, hard to justify"}}
+ var sug=cap===Infinity?null:(cap<floor?"squeezed":null);
+ return{cost:cost,floor:floor,cm:cm,mk:mk,p:p,cap:cap,sug:sug,costS:costS,costT:costT,mS:mS,mT:mT,vS:vS,vT:vT,dc:num(s.c),contrib:p-cost}
+}
+function render(){
+ var box=$("svcs");box.innerHTML="";
+ S.services.forEach(function(s,i){
+  var d=document.createElement("div");d.className="svc";d.dataset.i=i;
+  d.innerHTML='<div class="svchead"><div><label>Service name</label><input data-k="n" placeholder="e.g. Brand video, 60 seconds"></div><button type="button" data-del="1" aria-label="Remove service">Remove</button></div>'+
+  '<div class="grid">'+
+  [["c","Direct cost to deliver"],["h","Hours of your time"],["p","Your price"],["lo","Market low (competitors)"],["hi","Market high (competitors)"],["v","Value of the result to the client"]].map(function(f){return'<div><label>'+f[1]+'</label><input type="number" min="0" data-k="'+f[0]+'"></div>'}).join("")+
+  '</div><div class="res"></div>';
+  box.appendChild(d);
+  d.querySelectorAll("[data-k]").forEach(function(el){el.value=s[el.dataset.k]===0&&el.dataset.k!=="c"&&el.dataset.k!=="h"?"":s[el.dataset.k]});
+ });
+ update();
+}
+$("svcs").addEventListener("input",function(e){var k=e.target.dataset.k;if(!k)return;var i=+e.target.closest(".svc").dataset.i;S.services[i][k]=k==="n"?e.target.value:num(e.target.value);update()});
+$("svcs").addEventListener("click",function(e){if(e.target.dataset.del){if(S.services.length<2)return;S.services.splice(+e.target.closest(".svc").dataset.i,1);render()}});
+$("add").onclick=function(){S.services.push({n:"",c:0,h:0,p:0,lo:0,hi:0,v:0});render()};
+
+var R=null;
+function update(){
+ var cards=document.querySelectorAll(".svc"),rows=[];
+ S.services.forEach(function(s,i){
+  var r=calc(s);rows.push(r);
+  var rg=r.p>0||r.cost>0?"Suggested range: <b>"+money(r.floor)+"</b>"+(r.cap!==Infinity&&r.cap>=r.floor?" to <b>"+money(r.cap)+"</b>":r.cap===Infinity?" and up":""):"";
+  if(r.sug)rg="<b>Squeezed:</b> your floor of "+money(r.floor)+" is above what the market or value can bear. Cut costs, raise the value or change the offer.";
+  cards[i].querySelector(".res").innerHTML=
+   '<div class="chips"><span class="chip '+r.costS+'">Cost: '+esc(r.costT)+'</span><span class="chip '+r.mS+'">Market: '+esc(r.mT)+'</span><span class="chip '+r.vS+'">Value: '+esc(r.vT)+'</span></div>'+
+   '<div>Full cost <b>'+money(r.cost)+'</b> · Profit <b>'+money(r.contrib)+'</b> · Margin <b>'+r.cm.toFixed(0)+'%</b> · Markup <b>'+r.mk.toFixed(0)+'%</b></div><div style="margin-top:4px">'+rg+'</div>';
+ });
+ var priced=rows.filter(function(r){return r.p>0});
+ var avgC=priced.length?priced.reduce(function(a,r){return a+r.contrib},0)/priced.length:0;
+ var be=avgC>0?Math.ceil(S.fixed/avgC):null;
+ var ok=be!==null&&be<=S.cap;
+ var profit=avgC*S.cap-S.fixed;
+ R={rows:rows,avgC:avgC,be:be,ok:ok,profit:profit};
+ var vt,vc;
+ if(!priced.length){vt="Add at least one price to see your break-even.";vc="na"}
+ else if(be===null){vt="Your average service earns nothing after costs, so break-even is impossible at these prices.";vc="bad"}
+ else if(ok){vt="You need "+be+" services a month to cover fixed costs, and you can deliver "+S.cap+". At full capacity you would make about "+money(profit)+" a month.";vc="ok"}
+ else{vt="You need "+be+" services a month but can only deliver "+S.cap+". Your price is too low, your costs are too high, or both.";vc="bad"}
+ $("summary").innerHTML=
+  '<p class="explain">'+esc(S.biz||"Your business")+(S.owner?" · "+esc(S.owner):"")+' · '+esc(nicheName())+' · '+esc(place())+'</p>'+
+  '<div class="kpis"><div class="kpi"><b>'+money(avgC)+'</b><span>Average profit per service</span></div><div class="kpi"><b>'+(be===null?"n/a":be)+'</b><span>Break-even services a month</span></div><div class="kpi"><b>'+S.cap+'</b><span>Your capacity</span></div><div class="kpi"><b>'+money(S.fixed)+'</b><span>Fixed costs a month</span></div></div>'+
+  '<div class="verdict '+vc+'">'+esc(vt)+'</div>'+
+  '<p class="explain">'+rows.filter(function(r){return r.costS==="ok"&&r.mS!=="warn"&&r.vS==="ok"}).length+' of '+rows.length+' service(s) pass all three lenses for '+esc(nicheName())+' in '+esc(place())+'. Fix any that show amber or red before you publish your prices.</p>';
+ var txt=waText();
+ var base="https://wa.me/"+WHATSAPP_NUMBER+"?text=";
+ $("wa1").href=base+encodeURIComponent(txt);
+ $("wa2").href=base+encodeURIComponent("Hi, I’d like help with my pricing. I’m "+(S.owner||"a business owner")+(S.biz?" from "+S.biz:"")+", working in "+nicheName()+" in "+place()+".");
+ save();
+}
+function lines(){
+ var L=[];
+ S.services.forEach(function(s,i){var r=R.rows[i];
+  L.push((i+1)+". "+(s.n||"Service "+(i+1))+": price "+money(r.p)+", cost "+money(r.cost)+", margin "+r.cm.toFixed(0)+"%, floor "+money(r.floor));
+  L.push("   Cost: "+r.costT+". Market: "+r.mT+". Value: "+r.vT+".");
+ });return L}
+function waText(){
+ var t=["My pricing worksheet results","Business: "+(S.biz||"-")+" ("+(S.owner||"-")+")","Niche: "+nicheName(),"Region: "+place(),"Target margin: "+S.margin+"%","Fixed costs: "+money(S.fixed)+" a month",""].concat(lines());
+ t.push("","Break-even: "+(R.be===null?"not reachable":R.be+" services a month")+" vs capacity "+S.cap);
+ return t.join("\n")}
+
+$("pdf").onclick=async function(){
+ var note=$("pdfnote");note.hidden=true;
+ var dl=null;try{dl=await claude.use("downloads")}catch(e){}
+ if(!dl){note.textContent="PDF saving is not available in this view. Open the page from your own claude.ai link in a browser to download.";note.hidden=false;return}
+ try{
+  var J=window.jspdf.jsPDF,d=new J({unit:"pt",format:"a4"}),W=d.internal.pageSize.getWidth()-80,y=50;
+  function w(t,sz,b){d.setFont("helvetica",b?"bold":"normal");d.setFontSize(sz);d.splitTextToSize(String(t),W).forEach(function(l){if(y>790){d.addPage();y=50}d.text(l,40,y);y+=sz+5})}
+  w("Pricing Worksheet",20,1);y+=4;
+  w((S.biz||"Business")+(S.owner?" - "+S.owner:""),12,1);
+  w("Niche: "+nicheName()+"  |  Region: "+place(),10);
+  w("Target margin "+S.margin+"%  |  Fixed costs "+money(S.fixed)+"/month  |  Your time "+money(S.rate)+"/hour  |  Capacity "+S.cap+"/month",10);y+=8;
+  S.services.forEach(function(s,i){var r=R.rows[i];
+   w((i+1)+". "+(s.n||"Service "+(i+1)),12,1);
+   w("Price "+money(r.p)+"  |  Full cost "+money(r.cost)+"  |  Margin "+r.cm.toFixed(0)+"%  |  Markup "+r.mk.toFixed(0)+"%  |  Floor price "+money(r.floor),10);
+   w("Cost lens: "+r.costT,10);w("Market lens: "+r.mT+(s.lo||s.hi?" ("+money(s.lo)+" to "+money(s.hi)+")":""),10);w("Value lens: "+r.vT+(s.v?" (worth "+money(s.v)+")":""),10);y+=8});
+  w("Break-even",14,1);
+  w("Average profit per service: "+money(R.avgC),10);
+  w(R.be===null?"Break-even is not reachable at these prices.":"You need "+R.be+" services a month to cover fixed costs. Capacity: "+S.cap+". "+(R.ok?"This works.":"This does not work yet: raise prices or cut costs."),10);
+  y+=8;w("Price = cost / (1 - margin). Markup is not margin. Prepared "+new Date().toLocaleDateString("en-ZA"),9);
+  var name=(S.biz||"pricing-worksheet").replace(/[^\w-]+/g,"-").toLowerCase()+"-pricing.pdf";
+  await dl.save({filename:name,data:d.output("arraybuffer")});
+ }catch(e){if(e&&e.code==="declined")return;note.textContent="Could not save the PDF. Please try again.";note.hidden=false}
+};
+render();
+</script>
+</body>
+</html>
